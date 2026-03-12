@@ -1,0 +1,56 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تسجيل الدخول - Mali ERP</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: { extend: { colors: {
+                primary: '#233468',
+                secondary: '#18A1AB',
+            }}}
+        }
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style> body { font-family: 'Cairo', sans-serif; } </style>
+</head>
+<body class="min-h-screen bg-gradient-to-br from-primary to-secondary flex items-center justify-center px-4">
+    <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md p-8">
+        
+        <!-- Logo -->
+        <div class="flex justify-center mb-8">
+            <img src="{% static 'images/mali_logo.svg' %}" alt="Mali" class="h-24 object-contain">
+        </div>
+
+        <h1 class="text-2xl font-bold text-center text-primary mb-2">مرحباً بك في مالي</h1>
+        <p class="text-gray-500 text-center text-sm mb-8">نظام المحاسبة والإدارة المالية</p>
+
+        {% if error %}
+        <div class="bg-red-50 border border-red-300 text-red-700 px-4 py-3 rounded mb-6 text-sm">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" action="{% url 'login' %}">
+            {% csrf_token %}
+            <div class="mb-5">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">اسم المستخدم</label>
+                <input type="text" name="username" required placeholder="أدخل اسم المستخدم"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary text-right">
+            </div>
+            <div class="mb-6">
+                <label class="block text-sm font-semibold text-gray-700 mb-2">كلمة المرور</label>
+                <input type="password" name="password" required placeholder="أدخل كلمة المرور"
+                    class="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-secondary text-right">
+            </div>
+            <button type="submit"
+                class="w-full bg-primary hover:bg-secondary text-white font-bold py-3 rounded-lg transition duration-200 text-lg">
+                تسجيل الدخول
+            </button>
+        </form>
+    </div>
+</body>
+</html>

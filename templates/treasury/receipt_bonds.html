@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+{% block title %}سندات القبض - Mali ERP{% endblock %}
+{% block content %}
+<div class="mb-4 flex items-center justify-between flex-wrap gap-3">
+    <div><h2 class="text-xl font-bold text-primary">سندات القبض</h2><p class="text-sm text-gray-500">متابعة سندات الاستلام والتحصيل</p></div>
+    <a href="{% url 'receipt_bond_create' %}" class="bg-primary hover:bg-secondary text-white px-5 py-2 rounded-lg font-semibold transition flex items-center gap-2">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+        إضافة سند قبض
+    </a>
+</div>
+<div class="bg-white rounded-xl shadow overflow-x-auto">
+    <table class="min-w-full divide-y divide-gray-100">
+        <thead><tr class="bg-gray-50 text-xs text-gray-500">
+            <th class="px-4 py-3 text-right">الترقيم</th>
+            <th class="px-4 py-3 text-right">التاريخ</th>
+            <th class="px-4 py-3 text-right">الحساب</th>
+            <th class="px-4 py-3 text-right">الصندوق</th>
+            <th class="px-4 py-3 text-right">الفرع</th>
+            <th class="px-4 py-3 text-right">المبلغ</th>
+            <th class="px-4 py-3 text-right">البيان</th>
+            <th class="px-4 py-3 text-center">إجراءات</th>
+        </tr></thead>
+        <tbody class="divide-y divide-gray-50">
+        {% for bond in bonds %}
+        <tr class="hover:bg-gray-50 text-sm">
+            <td class="px-4 py-3 font-mono font-bold text-primary">{{ bond.number }}</td>
+            <td class="px-4 py-3 text-gray-600">{{ bond.date }}</td>
+            <td class="px-4 py-3 font-semibold">{{ bond.account }}</td>
+            <td class="px-4 py-3 text-gray-600">{{ bond.treasury }}</td>
+            <td class="px-4 py-3 text-gray-600">{{ bond.branch }}</td>
+            <td class="px-4 py-3 font-bold text-green-600">{{ bond.amount }} ر.ي</td>
+            <td class="px-4 py-3 text-gray-500 text-xs">{{ bond.statement }}</td>
+            <td class="px-4 py-3 text-center"><div class="flex justify-center gap-2">
+                <button class="text-secondary hover:text-primary"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"></path></svg></button>
+                <button class="text-red-400 hover:text-red-600"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"></path></svg></button>
+            </div></td>
+        </tr>
+        {% empty %}<tr><td colspan="8" class="px-4 py-8 text-center text-gray-400">لا توجد سندات</td></tr>{% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

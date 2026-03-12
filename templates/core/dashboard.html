@@ -1,0 +1,174 @@
+{% extends 'base.html' %}
+{% load static %}
+{% block title %}لوحة القيادة - Mali ERP{% endblock %}
+
+{% block content %}
+<div class="mb-5">
+    <h2 class="text-xl font-bold text-primary">الرئيسية</h2>
+    <p class="text-sm text-gray-500">السنة المالية : 2026</p>
+</div>
+
+<!-- 4-column KPI row 1 -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-4">
+
+    <!-- Profits -->
+    <div class="bg-white rounded-xl shadow p-4 flex items-center gap-4">
+        <div class="p-3 rounded-full bg-purple-100 text-purple-600 flex-shrink-0">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c-1.657 0-3 .895-3 2s1.343 2 3 2 3 .895 3 2-1.343 2-3 2m0-8c1.11 0 2.08.402 2.599 1M12 8V7m0 1v8m0 0v1m0-1c-1.11 0-2.08-.402-2.599-1M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+        </div>
+        <div class="text-right flex-1">
+            <p class="text-xs text-gray-500 font-semibold">الأرباح</p>
+            <p class="text-xl font-bold text-gray-800 leading-tight">{{ net_profit }} <span class="text-xs text-gray-400 font-normal">ر.ي</span></p>
+            <p class="text-xs text-red-500 mt-0.5 flex items-center justify-end gap-0.5">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                -100.00% من الشهر
+            </p>
+        </div>
+    </div>
+
+    <!-- Customers -->
+    <div class="bg-white rounded-xl shadow p-4 flex items-center gap-4">
+        <div class="p-3 rounded-full bg-green-100 text-green-600 flex-shrink-0">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+        </div>
+        <div class="text-right flex-1">
+            <p class="text-xs text-gray-500 font-semibold">العملاء</p>
+            <p class="text-xl font-bold text-gray-800 leading-tight">{{ customers_count }}</p>
+            <p class="text-xs text-green-500 mt-0.5 flex items-center justify-end gap-0.5">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                +12% من الشهر الماضي
+            </p>
+        </div>
+    </div>
+
+    <!-- Revenue -->
+    <div class="bg-white rounded-xl shadow p-4 flex items-center gap-4">
+        <div class="p-3 rounded-full bg-yellow-100 text-yellow-600 flex-shrink-0">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 10h18M7 15h1m4 0h1m-7 4h12a3 3 0 003-3V8a3 3 0 00-3-3H6a3 3 0 00-3 3v8a3 3 0 003 3z"></path></svg>
+        </div>
+        <div class="text-right flex-1">
+            <p class="text-xs text-gray-500 font-semibold">الإيرادات</p>
+            <p class="text-xl font-bold text-gray-800 leading-tight">{{ total_revenue }} <span class="text-xs text-gray-400 font-normal">ر.ي</span></p>
+            <p class="text-xs text-green-500 mt-0.5 flex items-center justify-end gap-0.5">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 10l7-7m0 0l7 7m-7-7v18"></path></svg>
+                +100.00% من الشهر الماضي
+            </p>
+        </div>
+    </div>
+
+    <!-- Expenses -->
+    <div class="bg-white rounded-xl shadow p-4 flex items-center gap-4">
+        <div class="p-3 rounded-full bg-red-100 text-red-500 flex-shrink-0">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 14l6-6m-5.5.5h.01m4.99 5h.01M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16l3.5-2 3.5 2 3.5-2 3.5 2z"></path></svg>
+        </div>
+        <div class="text-right flex-1">
+            <p class="text-xs text-gray-500 font-semibold">المصروفات</p>
+            <p class="text-xl font-bold text-gray-800 leading-tight">{{ total_expenses }} <span class="text-xs text-gray-400 font-normal">ر.ي</span></p>
+            <p class="text-xs text-red-500 mt-0.5 flex items-center justify-end gap-0.5">
+                <svg class="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path></svg>
+                -5.2% من الشهر الماضي
+            </p>
+        </div>
+    </div>
+</div>
+
+<!-- KPI row 2 -->
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+
+    <!-- Monthly Sales -->
+    <div class="bg-white rounded-xl shadow p-4 flex items-center gap-4">
+        <div class="p-3 rounded-full bg-green-100 text-green-600 flex-shrink-0">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z"></path></svg>
+        </div>
+        <div class="text-right flex-1">
+            <p class="text-xs text-gray-500 font-semibold">مبيعات الشهر</p>
+            <p class="text-xl font-bold text-gray-800 leading-tight">44,550 <span class="text-xs text-gray-400 font-normal">ر.ي</span></p>
+            <p class="text-xs text-green-500 mt-0.5">+1,795.74% من الشهر الماضي</p>
+        </div>
+    </div>
+
+    <!-- Today's Sales -->
+    <div class="bg-white rounded-xl shadow p-4 flex items-center gap-4">
+        <div class="p-3 rounded-full bg-blue-100 text-blue-600 flex-shrink-0">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707"></path></svg>
+        </div>
+        <div class="text-right flex-1">
+            <p class="text-xs text-gray-500 font-semibold">مبيعات اليوم</p>
+            <p class="text-xl font-bold text-gray-800 leading-tight">0.00 <span class="text-xs text-gray-400 font-normal">ر.ي</span></p>
+            <p class="text-xs text-red-500 mt-0.5">-100.00% من الأمس</p>
+        </div>
+    </div>
+
+    <!-- Services Provided -->
+    <div class="bg-white rounded-xl shadow p-4 flex items-center gap-4">
+        <div class="p-3 rounded-full bg-teal-100 text-teal-600 flex-shrink-0">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg>
+        </div>
+        <div class="text-right flex-1">
+            <p class="text-xs text-gray-500 font-semibold">المشتريات</p>
+            <p class="text-xl font-bold text-gray-800 leading-tight">2,418,998 <span class="text-xs text-gray-400 font-normal">ر.ي</span></p>
+            <p class="text-xs text-green-500 mt-0.5">+8.3% من الشهر الماضي</p>
+        </div>
+    </div>
+
+    <!-- Weekly Sales -->
+    <div class="bg-white rounded-xl shadow p-4 flex items-center gap-4">
+        <div class="p-3 rounded-full bg-orange-100 text-orange-500 flex-shrink-0">
+            <svg class="w-7 h-7" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg>
+        </div>
+        <div class="text-right flex-1">
+            <p class="text-xs text-gray-500 font-semibold">مبيعات الأسبوع</p>
+            <p class="text-xl font-bold text-gray-800 leading-tight">44,550 <span class="text-xs text-gray-400 font-normal">ر.ي</span></p>
+            <p class="text-xs text-green-500 mt-0.5">+100.00% من الأسبوع الماضي</p>
+        </div>
+    </div>
+</div>
+
+<!-- Charts -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <div class="bg-white rounded-xl shadow p-5">
+        <h3 class="font-bold text-primary mb-4 text-sm">المبيعات مقابل المشتريات</h3>
+        <canvas id="salesChart" height="220"></canvas>
+    </div>
+    <div class="bg-white rounded-xl shadow p-5">
+        <h3 class="font-bold text-primary mb-4 text-sm">تحليل المبيعات والأرباح</h3>
+        <canvas id="profitChart" height="220"></canvas>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script>
+const months = ['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const salesData = [15000, 28000, 32000, 44550, 39000, 52000, 48000, 61000, 55000, 70000, 65000, 80000];
+const purchaseData = [12000, 20000, 25000, 38000, 31000, 44000, 40000, 52000, 47000, 59000, 56000, 70000];
+const profitData = salesData.map((s,i) => s - purchaseData[i]);
+
+const chartOpts = { responsive: true, plugins: { legend: { position: 'top', rtl: true, labels: { font: { family: 'Cairo', size: 11 } } } }, scales: { x: { ticks: { font: { family: 'Cairo', size: 11 } } }, y: { ticks: { font: { family: 'Cairo', size: 11 } } } } };
+
+new Chart(document.getElementById('salesChart'), {
+    type: 'bar',
+    data: {
+        labels: months,
+        datasets: [
+            { label: 'المبيعات', data: salesData, backgroundColor: 'rgba(24,161,171,0.7)', borderRadius: 6 },
+            { label: 'المشتريات', data: purchaseData, backgroundColor: 'rgba(35,52,104,0.5)', borderRadius: 6 },
+        ]
+    },
+    options: chartOpts
+});
+
+new Chart(document.getElementById('profitChart'), {
+    type: 'line',
+    data: {
+        labels: months,
+        datasets: [
+            { label: 'المبيعات', data: salesData, borderColor: '#18A1AB', backgroundColor: 'rgba(24,161,171,0.1)', fill: true, tension: 0.4, pointRadius: 3 },
+            { label: 'الأرباح', data: profitData, borderColor: '#233468', backgroundColor: 'rgba(35,52,104,0.1)', fill: true, tension: 0.4, pointRadius: 3 },
+        ]
+    },
+    options: chartOpts
+});
+</script>
+{% endblock %}

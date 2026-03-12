@@ -1,0 +1,98 @@
+{% extends 'base.html' %}
+{% block title %}الإعدادات الأساسية - Mali ERP{% endblock %}
+{% block content %}
+<div class="mb-6 flex items-center justify-between flex-wrap gap-3">
+    <div>
+        <h2 class="text-xl font-bold text-primary">الإعدادات الأساسية</h2>
+        <p class="text-gray-500 text-sm">ضبط بيانات الشركة والإعدادات العامة للنظام</p>
+    </div>
+</div>
+
+<div class="bg-white rounded-xl shadow p-6">
+    <form method="POST" enctype="multipart/form-data">
+        {% csrf_token %}
+        <!-- Tabs -->
+        <div class="flex gap-2 border-b border-gray-200 mb-6 overflow-x-auto">
+            <button type="button" onclick="switchTab('basic')" id="tab-basic" class="tab-btn px-4 py-2 text-sm font-semibold border-b-2 border-primary text-primary whitespace-nowrap">الأساسية</button>
+            <button type="button" onclick="switchTab('accounts')" id="tab-accounts" class="tab-btn px-4 py-2 text-sm font-semibold text-gray-500 whitespace-nowrap">الحسابات</button>
+            <button type="button" onclick="switchTab('sales')" id="tab-sales" class="tab-btn px-4 py-2 text-sm font-semibold text-gray-500 whitespace-nowrap">المبيعات</button>
+            <button type="button" onclick="switchTab('inventory')" id="tab-inventory" class="tab-btn px-4 py-2 text-sm font-semibold text-gray-500 whitespace-nowrap">الجرد</button>
+            <button type="button" onclick="switchTab('alerts')" id="tab-alerts" class="tab-btn px-4 py-2 text-sm font-semibold text-gray-500 whitespace-nowrap">التنبيهات</button>
+        </div>
+
+        <!-- Basic Tab -->
+        <div id="panel-basic">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">الاسم التجاري</label><input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-secondary text-right" value="مالي للتجارة"></div>
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">رقم الهاتف</label><input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-secondary text-right" value="967770000000"></div>
+                <div class="md:col-span-2"><label class="block text-sm font-semibold text-gray-700 mb-1">العنوان</label><input type="text" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-secondary text-right" value="صنعاء - شارع التحرير"></div>
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">العملة الأساسية</label><select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-secondary"><option>ر.ي - ريال يمني</option><option>USD - دولار أمريكي</option><option>SAR - ريال سعودي</option></select></div>
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">نوع الضريبة</label><select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-secondary"><option>بدون ضريبة</option><option>ضريبة القيمة المضافة</option><option>ضريبة مبيعات</option></select></div>
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">نسبة ضريبة القيمة المضافة %</label><input type="number" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-secondary" value="15"></div>
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">إضافة الصنف بالباركود تلقائياً</label><select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-secondary"><option>نعم</option><option>لا</option></select></div>
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">تقريب النظام</label><select class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-secondary"><option>بدون تقريب</option><option>تقريب لأقرب 0.5</option><option>تقريب لأقرب 1</option></select></div>
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">حد التنبيه لانخفاض المخزون</label><input type="number" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-secondary" value="10"></div>
+                <div class="md:col-span-2"><label class="block text-sm font-semibold text-gray-700 mb-1">شعار الشركة</label><input type="file" class="w-full border border-gray-300 rounded-lg px-3 py-2" accept="image/*"></div>
+            </div>
+        </div>
+
+        <!-- Accounts Tab (hidden by default) -->
+        <div id="panel-accounts" class="hidden">
+            <p class="text-gray-400 text-sm mb-4">ربط الحسابات الافتراضية من دليل الحسابات</p>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">حساب العملاء الرئيسي</label><select class="w-full border border-gray-300 rounded-lg px-3 py-2"><option>123 - العملاء المدينون</option></select></div>
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">حساب الموردين الرئيسي</label><select class="w-full border border-gray-300 rounded-lg px-3 py-2"><option>222 - الموردون الدائنون</option></select></div>
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">حساب المبيعات</label><select class="w-full border border-gray-300 rounded-lg px-3 py-2"><option>411 - إيرادات المبيعات</option></select></div>
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">حساب المشتريات</label><select class="w-full border border-gray-300 rounded-lg px-3 py-2"><option>511 - مصروفات المشتريات</option></select></div>
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">حساب الضريبة (مبيعات)</label><select class="w-full border border-gray-300 rounded-lg px-3 py-2"><option>231 - ضريبة القيمة المضافة</option></select></div>
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">حساب الخصم المسموح به</label><select class="w-full border border-gray-300 rounded-lg px-3 py-2"><option>512 - خصم مسموح به</option></select></div>
+            </div>
+        </div>
+
+        <!-- Sales Tab -->
+        <div id="panel-sales" class="hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">وحدة القياس الافتراضية</label><select class="w-full border border-gray-300 rounded-lg px-3 py-2"><option>قطعة</option><option>كيلوغرام</option></select></div>
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">نوع جلب الأسعار الافتراضي</label><select class="w-full border border-gray-300 rounded-lg px-3 py-2"><option>تجزئة</option><option>جملة</option><option>نصف جملة</option></select></div>
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">تفضيل البحث عن الأصناف</label><select class="w-full border border-gray-300 rounded-lg px-3 py-2"><option>بالباركود</option><option>بالاسم</option></select></div>
+            </div>
+        </div>
+
+        <!-- Inventory Tab -->
+        <div id="panel-inventory" class="hidden">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">قيد يومية تلقائي عند إقرار الجرد</label><select class="w-full border border-gray-300 rounded-lg px-3 py-2"><option>نعم</option><option>لا</option></select></div>
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">حساب المخزن الرئيسي</label><select class="w-full border border-gray-300 rounded-lg px-3 py-2"><option>124 - المخزون</option></select></div>
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">حساب عجز الجرد</label><select class="w-full border border-gray-300 rounded-lg px-3 py-2"><option>341 - خسائر عجز المخزون</option></select></div>
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">حساب فائض الجرد</label><select class="w-full border border-gray-300 rounded-lg px-3 py-2"><option>421 - إيرادات فائض المخزون</option></select></div>
+            </div>
+        </div>
+
+        <!-- Alerts Tab -->
+        <div id="panel-alerts" class="hidden">
+            <div class="grid grid-cols-1 gap-4">
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">رسالة التنبيه العامة للنظام</label><textarea rows="3" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-secondary text-right" placeholder="أدخل رسالة تظهر للمستخدمين..."></textarea></div>
+                <div><label class="block text-sm font-semibold text-gray-700 mb-1">تذكير العملاء المتأخرين (بالأيام)</label><input type="number" class="w-full border border-gray-300 rounded-lg px-3 py-2 focus:ring-2 focus:ring-secondary" value="30" style="max-width:200px"></div>
+            </div>
+        </div>
+
+        <div class="mt-6 flex gap-3">
+            <button type="submit" class="bg-primary hover:bg-secondary text-white font-bold px-8 py-2.5 rounded-lg transition">حفظ الإعدادات</button>
+        </div>
+    </form>
+</div>
+{% endblock %}
+{% block extra_js %}
+<script>
+function switchTab(name) {
+    ['basic','accounts','sales','inventory','alerts'].forEach(t => {
+        document.getElementById('panel-'+t).classList.add('hidden');
+        document.getElementById('tab-'+t).classList.remove('border-primary','text-primary');
+        document.getElementById('tab-'+t).classList.add('text-gray-500');
+    });
+    document.getElementById('panel-'+name).classList.remove('hidden');
+    document.getElementById('tab-'+name).classList.add('border-b-2','border-primary','text-primary');
+    document.getElementById('tab-'+name).classList.remove('text-gray-500');
+}
+</script>
+{% endblock %}

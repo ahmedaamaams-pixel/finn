@@ -1,0 +1,18 @@
+{% extends "base.html" %}
+{% block title %}فواتير المشتريات - Mali ERP{% endblock %}
+{% block content %}
+<div class="mb-4 flex items-center justify-between flex-wrap gap-3">
+    <div><h2 class="text-xl font-bold text-primary">فواتير المشتريات</h2></div>
+    <button class="bg-primary hover:bg-secondary text-white px-5 py-2 rounded-lg font-semibold transition">إضافة جديد +</button>
+</div>
+<div class="bg-white rounded-xl shadow overflow-x-auto">
+    <table class="min-w-full divide-y divide-gray-100">
+        <thead><tr class="bg-gray-50 text-xs text-gray-500"><th class="px-4 py-3 text-right">رقم الفاتورة</th><th class="px-4 py-3 text-right">التاريخ</th><th class="px-4 py-3 text-right">رقم فاتورة المورد</th><th class="px-4 py-3 text-right">المورد</th><th class="px-4 py-3 text-right">النوع</th><th class="px-4 py-3 text-right">الإجمالي</th><th class="px-4 py-3 text-right">الحالة</th><th class="px-4 py-3 text-center">إجراءات</th></tr></thead>
+        <tbody class="divide-y divide-gray-50">
+        {% for item in invoices %}
+        <tr class="hover:bg-gray-50 text-sm"><td class="px-4 py-3 text-gray-700">---</td><td class="px-4 py-3 text-gray-700">---</td><td class="px-4 py-3 text-gray-700">---</td><td class="px-4 py-3 text-gray-700">---</td><td class="px-4 py-3 text-gray-700">---</td><td class="px-4 py-3 text-gray-700">---</td><td class="px-4 py-3 text-gray-700">---</td><td class="px-4 py-3 text-center"><button class="text-red-400 hover:text-red-600">✕</button></td></tr>
+        {% empty %}<tr><td colspan="8" class="px-4 py-8 text-center text-gray-400">لا توجد بيانات</td></tr>{% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

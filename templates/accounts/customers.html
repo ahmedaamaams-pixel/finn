@@ -1,0 +1,73 @@
+{% extends 'base.html' %}
+{% block title %}حسابات العملاء - Mali ERP{% endblock %}
+{% block content %}
+<div class="mb-3 text-sm text-gray-400 flex items-center gap-1">
+    <a href="{% url 'dashboard' %}" class="hover:text-primary">الرئيسية</a>
+    <span>›</span><span>الحسابات</span>
+    <span>›</span><span class="text-gray-600 font-semibold">حسابات العملاء</span>
+</div>
+
+<div class="flex items-center justify-end gap-2 mb-4 flex-wrap">
+    <button class="bg-green-600 hover:bg-green-700 text-white px-4 py-2 rounded-lg font-semibold text-sm transition flex items-center gap-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+        استيراد
+    </button>
+    <button class="bg-secondary hover:bg-primary text-white px-4 py-2 rounded-lg font-semibold text-sm transition flex items-center gap-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 4a1 1 0 011-1h16a1 1 0 011 1v2a1 1 0 01-.293.707L13 13.414V19a1 1 0 01-.553.894l-4 2A1 1 0 017 21v-7.586L3.293 6.707A1 1 0 013 6V4z"></path></svg>
+        تصفية
+    </button>
+    <a href="{% url 'customer_create' %}" class="bg-primary hover:bg-secondary text-white px-5 py-2 rounded-lg font-semibold text-sm transition flex items-center gap-1">
+        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+        إضافة جديد+
+    </a>
+</div>
+
+<div class="bg-white rounded-xl shadow overflow-x-auto">
+    <table class="min-w-full divide-y divide-gray-100 text-sm">
+        <thead>
+            <tr class="bg-gray-50 text-xs text-gray-500">
+                <th class="px-4 py-3 text-right">م</th>
+                <th class="px-4 py-3 text-right">الكود</th>
+                <th class="px-4 py-3 text-right">رقم الحساب</th>
+                <th class="px-4 py-3 text-right">الاسم</th>
+                <th class="px-4 py-3 text-right">الرصيد</th>
+                <th class="px-4 py-3 text-right">الفرع</th>
+                <th class="px-4 py-3 text-right">العنوان</th>
+                <th class="px-4 py-3 text-right">رقم الهاتف</th>
+                <th class="px-4 py-3 text-right">ملاحظات</th>
+                <th class="px-4 py-3 text-right">الحالة</th>
+                <th class="px-4 py-3 text-center">تعديل</th>
+            </tr>
+        </thead>
+        <tbody class="divide-y divide-gray-50">
+            {% for c in customers %}
+            <tr class="hover:bg-gray-50">
+                <td class="px-4 py-2.5 text-gray-400">{{ c.id }}</td>
+                <td class="px-4 py-2.5 text-gray-500">{{ c.id }}</td>
+                <td class="px-4 py-2.5 text-gray-600 font-mono">123{{ c.id }}</td>
+                <td class="px-4 py-2.5 font-semibold text-gray-800">{{ c.name }}</td>
+                <td class="px-4 py-2.5 {% if c.balance_type == 'مدين' %}text-red-600{% elif c.balance_type == 'دائن' %}text-green-600{% else %}text-gray-600{% endif %} font-semibold">
+                    {{ c.balance_type }} ({{ c.balance }})
+                </td>
+                <td class="px-4 py-2.5 text-gray-600">الرئيسي</td>
+                <td class="px-4 py-2.5 text-gray-500 text-xs">صنعاء</td>
+                <td class="px-4 py-2.5 text-gray-600 dir-ltr">{{ c.phone }}</td>
+                <td class="px-4 py-2.5 text-gray-400 text-xs">---</td>
+                <td class="px-4 py-2.5">
+                    {% if c.active %}
+                    <span class="bg-green-100 text-green-700 text-xs px-2 py-0.5 rounded-full">نشط</span>
+                    {% else %}
+                    <span class="bg-gray-100 text-gray-500 text-xs px-2 py-0.5 rounded-full">غير نشط</span>
+                    {% endif %}
+                </td>
+                <td class="px-4 py-2.5 text-center">
+                    <a href="{% url 'customer_edit' c.id %}" class="bg-primary hover:bg-secondary text-white text-xs px-3 py-1.5 rounded font-semibold transition">تعديل</a>
+                </td>
+            </tr>
+            {% empty %}
+            <tr><td colspan="11" class="px-4 py-8 text-center text-gray-400">لا توجد بيانات</td></tr>
+            {% endfor %}
+        </tbody>
+    </table>
+</div>
+{% endblock %}

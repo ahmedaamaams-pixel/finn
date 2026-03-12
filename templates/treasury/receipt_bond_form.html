@@ -1,0 +1,30 @@
+{% extends 'base.html' %}
+{% block title %}إضافة سند قبض - Mali ERP{% endblock %}
+{% block content %}
+<div class="mb-4 flex items-center gap-3">
+    <a href="{% url 'receipt_bonds' %}" class="text-gray-400 hover:text-primary"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></a>
+    <div><h2 class="text-xl font-bold text-primary">إضافة سند قبض</h2></div>
+</div>
+<div class="bg-white rounded-xl shadow p-6 max-w-3xl">
+    <form method="POST">{% csrf_token %}
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">رقم السند</label><input type="number" name="number" value="50" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary text-right"></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">تاريخ الحركة</label><input type="date" name="date" value="2026-03-12" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary"></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">الفرع</label><select name="branch" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary"><option>الرئيسي</option><option>فرع صنعاء</option></select></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">مركز التكلفة</label><select name="cost_center" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary"><option>المركز الرئيسي</option></select></div>
+            <div class="md:col-span-2"><label class="block text-sm font-semibold text-gray-700 mb-1">الحساب الدائن</label><select name="account" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary"><option>أحمد محمد علي - 123</option><option>شركة النور - 124</option></select></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">نوع الحركة</label><select name="movement_type" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary"><option>تحصيل</option><option>إيداع</option><option>أخرى</option></select></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">الصندوق</label><select name="treasury" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary"><option>الصندوق الرئيسي</option><option>صندوق صنعاء</option></select></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">رصيد الصندوق</label><input type="text" value="50,000 ر.ي" readonly class="w-full border border-gray-200 rounded-lg px-3 py-2.5 bg-gray-50 text-right text-gray-500"></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">المبلغ</label><input type="number" name="amount" step="0.01" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary text-right" placeholder="0.00"></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">العملة</label><select name="currency" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary"><option>ر.ي</option><option>USD</option><option>SAR</option></select></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">التعادل (سعر الصرف)</label><input type="number" name="rate" value="1" step="0.0001" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary text-right"></div>
+            <div class="md:col-span-2"><label class="block text-sm font-semibold text-gray-700 mb-1">البيان</label><input type="text" name="statement" value="لكم دفعة من الحساب" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary text-right"></div>
+        </div>
+        <div class="mt-6 flex gap-3">
+            <button type="submit" class="bg-primary hover:bg-secondary text-white font-bold px-8 py-2.5 rounded-lg transition">إضافة</button>
+            <a href="{% url 'receipt_bonds' %}" class="bg-red-500 hover:bg-red-600 text-white font-bold px-8 py-2.5 rounded-lg transition">إلغاء</a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,76 @@
+{% extends 'base.html' %}
+{% block title %}{{ action }} صنف - Mali ERP{% endblock %}
+{% block content %}
+<div class="mb-4 flex items-center gap-3">
+    <a href="{% url 'items' %}" class="text-gray-400 hover:text-primary"><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg></a>
+    <div><h2 class="text-xl font-bold text-primary">{{ action }} صنف</h2><p class="text-sm text-gray-500">بيانات الصنف الأساسية والتسعير</p></div>
+</div>
+<form method="POST">{% csrf_token %}
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
+    <!-- Basic Info -->
+    <div class="bg-white rounded-xl shadow p-6 col-span-1 lg:col-span-2">
+        <h3 class="font-bold text-primary mb-4 border-b pb-2">البيانات الأساسية</h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">الباركود</label>
+                <div class="flex gap-2"><input type="text" name="barcode" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary text-right" placeholder="أدخل أو امسح الباركود">
+                </div>
+            </div>
+            <div class="flex items-end gap-2"><label class="block text-sm font-semibold text-gray-700 mb-1">باركود الوزن</label><select name="weight_barcode" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary"><option>لا</option><option>نعم</option></select></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">اسم الصنف <span class="text-red-500">*</span></label><input type="text" name="name" required class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary text-right"></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">نوع الصنف</label><select name="item_type" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary"><option value="stock">مخزني</option><option value="service">خدمي</option></select></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">فئة الصنف</label><select name="category" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary"><option>المواد الغذائية</option><option>الإلكترونيات</option></select></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">الصنف الرئيسي</label><select name="parent_item" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary"><option value="">-- بدون --</option></select></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">وحدة القياس الرئيسية</label><select name="unit" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary"><option>قطعة</option><option>كيلوغرام</option><option>لتر</option><option>صندوق</option></select></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">وحدة التجزئة</label><select name="retail_unit" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary"><option>لا</option><option>نعم</option></select></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">شمول الضريبة</label><select name="tax" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary"><option value="none">بدون ضريبة</option><option value="yes">يشمل ضريبة</option><option value="exempt">معفى</option></select></div>
+            <div><label class="block text-sm font-semibold text-gray-700 mb-1">حالة التفعيل</label><select name="active" class="w-full border border-gray-300 rounded-lg px-3 py-2.5 focus:ring-2 focus:ring-secondary"><option>نشط</option><option>غير نشط</option></select></div>
+        </div>
+    </div>
+    <!-- Pricing Table -->
+    <div class="bg-white rounded-xl shadow p-6 col-span-1 lg:col-span-2">
+        <h3 class="font-bold text-primary mb-4 border-b pb-2">الأسعار</h3>
+        <div class="overflow-x-auto">
+            <table class="min-w-full text-sm">
+                <thead class="bg-gray-50 text-gray-500 text-xs">
+                    <tr>
+                        <th class="px-3 py-2 text-right">الوحدة</th>
+                        <th class="px-3 py-2 text-right">معامل التحويل</th>
+                        <th class="px-3 py-2 text-right">سعر التجزئة</th>
+                        <th class="px-3 py-2 text-right">سعر نصف الجملة</th>
+                        <th class="px-3 py-2 text-right">سعر الجملة</th>
+                        <th class="px-3 py-2 text-right">سعر التكلفة</th>
+                    </tr>
+                </thead>
+                <tbody id="pricing-body">
+                    <tr class="border-t">
+                        <td class="px-3 py-2"><input type="text" class="w-24 border border-gray-200 rounded px-2 py-1 text-right" placeholder="الوحدة" value="قطعة"></td>
+                        <td class="px-3 py-2"><input type="number" class="w-20 border border-gray-200 rounded px-2 py-1 text-right" value="1"></td>
+                        <td class="px-3 py-2"><input type="number" class="w-24 border border-gray-200 rounded px-2 py-1 text-right" placeholder="0.00" step="0.01"></td>
+                        <td class="px-3 py-2"><input type="number" class="w-24 border border-gray-200 rounded px-2 py-1 text-right" placeholder="0.00" step="0.01"></td>
+                        <td class="px-3 py-2"><input type="number" class="w-24 border border-gray-200 rounded px-2 py-1 text-right" placeholder="0.00" step="0.01"></td>
+                        <td class="px-3 py-2"><input type="number" class="w-24 border border-gray-200 rounded px-2 py-1 text-right" placeholder="0.00" step="0.01"></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <button type="button" onclick="addPricingRow()" class="mt-3 text-secondary hover:text-primary text-sm font-semibold flex items-center gap-1">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            إضافة وحدة قياس أخرى
+        </button>
+    </div>
+</div>
+<div class="mt-5 flex gap-3">
+    <button type="submit" class="bg-primary hover:bg-secondary text-white font-bold px-8 py-2.5 rounded-lg transition">{{ action }}</button>
+    <a href="{% url 'items' %}" class="bg-red-500 hover:bg-red-600 text-white font-bold px-8 py-2.5 rounded-lg transition">إلغاء</a>
+</div>
+</form>
+{% endblock %}
+{% block extra_js %}
+<script>
+function addPricingRow() {
+    const row = document.querySelector('#pricing-body tr').cloneNode(true);
+    row.querySelectorAll('input').forEach(i => { if(i.type !== 'text') i.value = ''; });
+    document.getElementById('pricing-body').appendChild(row);
+}
+</script>
+{% endblock %}
