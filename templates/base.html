@@ -11,10 +11,14 @@
             theme: {
                 extend: {
                     colors: {
-                        primary: '#233468',
+                        primary: '#00AFAE',
                         secondary: '#18A1AB',
-                        sidebar: '#1A264F',
-                        sidebarHover: '#2A3B73',
+                        sidebar: '#F8F9FA',
+                        sidebarActiveBg: '#FFFFFF',
+                        sidebarText: '#6E6B7B',
+                        sidebarTextActive: '#2D3436',
+                        sidebarHoverBg: '#F0F0F0',
+                        finasPurple: '#7367F0',
                     }
                 }
             }
@@ -23,118 +27,253 @@
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
     <style>
         body { font-family: 'Cairo', sans-serif; }
-        .nav-item { transition: all 0.15s ease; }
-        .nav-item:hover { background: #2A3B73; padding-right: 1.5rem; }
+        .nav-item { transition: all 0.2s ease; }
+        .nav-item:hover { background-color: #F0F0F0; border-radius: 0.375rem; }
+        .accordion-btn { transition: all 0.2s ease; }
+        .accordion-btn:hover { background-color: #F0F0F0; border-radius: 0.375rem; }
+        .accordion-btn.open { background-color: #FFFFFF; font-weight: 600; color: #2D3436; border-radius: 0.375rem; border-right: 4px solid #7367F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
         .submenu { max-height: 0; overflow: hidden; transition: max-height 0.3s ease; }
-        .submenu.open { max-height: 500px; }
-        .accordion-arrow { transition: transform 0.3s; }
-        .accordion-btn.open .accordion-arrow { transform: rotate(90deg); }
+        .submenu.open { max-height: 600px; background-color: #FFFFFF; border-radius: 0 0 0.375rem 0.375rem; margin-top: -0.25rem; padding-bottom: 0.5rem; }
+        .submenu .nav-item { padding-right: 2rem; color: #6E6B7B; font-weight: 400; padding-top: 0.375rem; padding-bottom: 0.375rem; }
+        .submenu .nav-item:hover { color: #2D3436; background-color: transparent; transform: translateX(-4px); }
+        .accordion-arrow { transition: transform 0.3s; transform: rotate(90deg); }
+        .accordion-btn.open .accordion-arrow { transform: rotate(0deg); color: #7367F0; }
+        
+        .active-link { background-color: #FFFFFF; font-weight: 600; color: #2D3436; border-radius: 0.375rem; border-right: 4px solid #7367F0; box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05); }
+        
+        /* Thin action bar on far right */
+        .sidebar-container { border-left: 1px solid #EBE9F1; }
+
+        @media print {
+            aside#sidebar, header, #mobile-menu-btn, .shrink-0, .no-print { display: none !important; }
+            main { padding: 0 !important; margin: 0 !important; width: 100% !important; overflow: visible !important; }
+            .flex-1 { overflow: visible !important; }
+            body { background: white !important; overflow: visible !important; }
+            .bg-white { background: transparent !important; box-shadow: none !important; }
+            table { width: 100% !important; border-collapse: collapse !important; }
+            th, td { border: 1px solid #ddd !important; padding: 8px !important; }
+            .text-primary { color: black !important; }
+            .text-secondary { color: black !important; }
+            .text-gray-500, .text-gray-400 { color: #333 !important; }
+            .min-w-full { min-width: 100% !important; }
+            @page { margin: 1cm; }
+        }
     </style>
     {% block extra_css %}{% endblock %}
 </head>
 <body class="bg-gray-100 text-gray-800 antialiased flex h-screen overflow-hidden">
 
     <!-- Sidebar -->
-    <aside id="sidebar" class="bg-sidebar text-white w-64 flex-shrink-0 hidden md:flex flex-col z-20 overflow-y-auto">
+    <aside id="sidebar" class="bg-sidebar text-sidebarText w-[260px] flex-shrink-0 hidden md:flex flex-col z-20 overflow-y-auto sidebar-container border-l border-gray-200 shadow-sm">
         <!-- Logo -->
-        <div class="h-20 flex items-center justify-center bg-white border-b border-gray-200 flex-shrink-0">
-            <img src="{% static 'images/mali_logo.svg' %}" alt="Mali" class="h-14 object-contain px-4">
+        <div class="pt-6 pb-8 flex items-center justify-center bg-sidebar flex-shrink-0">
+            <img src="{% static 'images/mali_logo.svg' %}" alt="Mali" class="h-10 object-contain px-4">
         </div>
 
         <!-- Nav -->
-        <nav class="flex-1 py-3 px-2 text-sm">
+        <nav class="flex-1 px-3 text-[15px] pb-6 space-y-1">
             <!-- Dashboard -->
-            <a href="{% url 'dashboard' %}" class="nav-item flex items-center gap-2 px-4 py-2 rounded mb-1 {% if request.resolver_match.url_name == 'dashboard' %}bg-secondary{% endif %}">
-                <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
-                لوحة القيادة
+            <a href="{% url 'dashboard' %}" class="nav-item flex items-center justify-between px-3 py-2.5 rounded mb-1 {% if request.resolver_match.url_name == 'dashboard' %}active-link{% endif %}">
+                <span class="flex items-center gap-3">
+                    <svg class="w-5 h-5 flex-shrink-0 {% if request.resolver_match.url_name == 'dashboard' %}text-sidebarTextActive{% else %}text-sidebarText{% endif %}" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"></path></svg>
+                    الرئيسية
+                </span>
             </a>
 
-            <!-- Settings -->
+            <!-- General Settings -->
             <div class="mb-1">
-                <button class="accordion-btn flex items-center justify-between w-full px-4 py-2 rounded hover:bg-sidebarHover" onclick="toggleAccordion(this)">
-                    <span class="flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><circle cx="12" cy="12" r="3"></circle></svg> الإعدادات العامة</span>
-                    <svg class="accordion-arrow w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                <button class="accordion-btn flex items-center justify-between w-full px-3 py-2.5 rounded text-sidebarText" onclick="toggleAccordion(this)">
+                    <span class="flex items-center gap-3"><svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065z"></path><circle cx="12" cy="12" r="3"></circle></svg> الإعدادات العامة</span>
+                    <svg class="accordion-arrow w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                 </button>
-                <div class="submenu pr-6 space-y-1 mt-1">
-                    <a href="{% url 'settings' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">الإعدادات الأساسية</a>
-                    <a href="{% url 'branches' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">الفروع</a>
-                    <a href="{% url 'financial_years' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">السنوات المالية</a>
-                    <a href="{% url 'cashboxes' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">الصناديق</a>
+                <div class="submenu space-y-1">
+                    <a href="{% url 'settings' %}" class="nav-item block rounded transition-all">الإعدادات الرئيسية</a>
+                    <a href="{% url 'branches' %}" class="nav-item block rounded transition-all">الفروع</a>
+                    <a href="{% url 'financial_years' %}" class="nav-item block rounded transition-all">السنوات المالية</a>
+                    <a href="{% url 'cashboxes' %}" class="nav-item block rounded transition-all">الصناديق</a>
+                    <a href="#" class="nav-item block rounded transition-all text-xs opacity-75">العملات</a>
+                    <a href="#" class="nav-item block rounded transition-all text-xs opacity-75">أسعار الصرف</a>
+                    <a href="#" class="nav-item block rounded transition-all text-xs opacity-75">إعدادات واتساب</a>
                 </div>
             </div>
 
             <!-- Accounts -->
             <div class="mb-1">
-                <button class="accordion-btn flex items-center justify-between w-full px-4 py-2 rounded hover:bg-sidebarHover" onclick="toggleAccordion(this)">
-                    <span class="flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg> الحسابات</span>
-                    <svg class="accordion-arrow w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                <button class="accordion-btn flex items-center justify-between w-full px-3 py-2.5 rounded text-sidebarText" onclick="toggleAccordion(this)">
+                    <span class="flex items-center gap-3"><svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"></path></svg> الحسابات</span>
+                    <svg class="accordion-arrow w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                 </button>
-                <div class="submenu pr-6 space-y-1 mt-1">
-                    <a href="{% url 'chart_of_accounts' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">دليل الحسابات</a>
-                    <a href="{% url 'customers' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">حسابات العملاء</a>
-                    <a href="{% url 'suppliers' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">حسابات الموردين</a>
-                    <a href="{% url 'cost_centers' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">مراكز التكلفة</a>
-                    <a href="{% url 'sales_reps' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">المندوبون</a>
+                <div class="submenu space-y-1">
+                    <a href="{% url 'chart_of_accounts' %}" class="nav-item block rounded transition-all">دليل الحسابات</a>
+                    <a href="#" class="nav-item block rounded transition-all">أنواع الحسابات</a>
+                    <a href="{% url 'customers' %}" class="nav-item block rounded transition-all">حسابات العملاء</a>
+                    <a href="{% url 'sales_reps' %}" class="nav-item block rounded transition-all">حسابات المناديب</a>
+                    <a href="#" class="nav-item block rounded transition-all">مجموعات الموردين</a>
+                    <a href="{% url 'suppliers' %}" class="nav-item block rounded transition-all">حسابات الموردين</a>
+                    <a href="{% url 'cost_centers' %}" class="nav-item block rounded transition-all">مراكز التكلفة</a>
                 </div>
             </div>
 
-            <!-- Inventory -->
+            <!-- Warehouses -->
             <div class="mb-1">
-                <button class="accordion-btn flex items-center justify-between w-full px-4 py-2 rounded hover:bg-sidebarHover" onclick="toggleAccordion(this)">
-                    <span class="flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 8h14M5 8a2 2 0 110-4h14a2 2 0 110 4M5 8v10a2 2 0 002 2h10a2 2 0 002-2V8m-9 4h4"></path></svg> المخازن والأصناف</span>
-                    <svg class="accordion-arrow w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                <button class="accordion-btn flex items-center justify-between w-full px-3 py-2.5 rounded text-sidebarText" onclick="toggleAccordion(this)">
+                    <span class="flex items-center gap-3"><svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20 7l-8-4-8 4m16 0l-8 4m8-4v10l-8 4m0-10L4 7m8 4v10M4 7v10l8 4"></path></svg> المخازن</span>
+                    <svg class="accordion-arrow w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                 </button>
-                <div class="submenu pr-6 space-y-1 mt-1">
-                    <a href="{% url 'warehouses' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">بيانات المخازن</a>
-                    <a href="{% url 'item_categories' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">فئات الأصناف</a>
-                    <a href="{% url 'items' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">الأصناف</a>
-                    <a href="{% url 'units' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">وحدات القياس</a>
+                <div class="submenu space-y-1">
+                    <a href="#" class="nav-item block rounded transition-all">مجموعات الفواتير</a>
+                    <a href="{% url 'warehouses' %}" class="nav-item block rounded transition-all">بيانات المخازن</a>
+                    <a href="{% url 'units' %}" class="nav-item block rounded transition-all">وحدات الأصناف</a>
+                    <a href="{% url 'item_categories' %}" class="nav-item block rounded transition-all">مجموعات الأصناف</a>
+                    <a href="{% url 'items' %}" class="nav-item block rounded transition-all">الأصناف</a>
+                    <a href="#" class="nav-item block rounded transition-all">سجل مراقبة حركة الأصناف</a>
                 </div>
             </div>
-
-            <!-- Sales -->
+            
+            <!-- Treasury / Bonds -->
             <div class="mb-1">
-                <button class="accordion-btn flex items-center justify-between w-full px-4 py-2 rounded hover:bg-sidebarHover" onclick="toggleAccordion(this)">
-                    <span class="flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg> المبيعات</span>
-                    <svg class="accordion-arrow w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                <button class="accordion-btn flex items-center justify-between w-full px-3 py-2.5 rounded text-sidebarText" onclick="toggleAccordion(this)">
+                    <span class="flex items-center gap-3"><svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg> السندات</span>
+                    <svg class="accordion-arrow w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                 </button>
-                <div class="submenu pr-6 space-y-1 mt-1">
-                    <a href="{% url 'sales_invoices' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">فواتير المبيعات</a>
-                    <a href="{% url 'sales_returns' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">مرتجع المبيعات</a>
+                <div class="submenu space-y-1">
+                    <a href="{% url 'receipt_bonds' %}" class="nav-item block rounded transition-all">سندات القبض</a>
+                    <a href="{% url 'payment_bonds' %}" class="nav-item block rounded transition-all">سندات الصرف</a>
+                    <a href="#" class="nav-item block rounded transition-all">القيود المحاسبية</a>
+                    <a href="#" class="nav-item block rounded transition-all">إضافة قيد</a>
+                    <a href="#" class="nav-item block rounded transition-all text-xs opacity-75">خصم مسموح للعميل</a>
+                    <a href="#" class="nav-item block rounded transition-all text-xs opacity-75">خصم مكتسب من مورد</a>
                 </div>
             </div>
 
             <!-- Purchases -->
             <div class="mb-1">
-                <button class="accordion-btn flex items-center justify-between w-full px-4 py-2 rounded hover:bg-sidebarHover" onclick="toggleAccordion(this)">
-                    <span class="flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg> المشتريات</span>
-                    <svg class="accordion-arrow w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                <button class="accordion-btn flex items-center justify-between w-full px-3 py-2.5 rounded text-sidebarText" onclick="toggleAccordion(this)">
+                    <span class="flex items-center gap-3"><svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z"></path></svg> المشتريات</span>
+                    <svg class="accordion-arrow w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                 </button>
-                <div class="submenu pr-6 space-y-1 mt-1">
-                    <a href="{% url 'purchase_invoices' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">فواتير المشتريات</a>
-                    <a href="{% url 'purchase_returns' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">مرتجع المشتريات</a>
+                <div class="submenu space-y-1">
+                    <a href="{% url 'purchase_invoices' %}" class="nav-item block rounded transition-all">فواتير المشتريات</a>
+                    <a href="{% url 'purchase_returns' %}" class="nav-item block rounded transition-all">فواتير مرتجع المشتريات العام</a>
+                    <a href="#" class="nav-item block rounded transition-all">مرتجع المشتريات بأصل الفاتورة</a>
+                    <a href="#" class="nav-item block rounded transition-all">تحويلات مخزنية صادرة</a>
+                    <a href="#" class="nav-item block rounded transition-all">تحويلات مخزنية واردة</a>
+                    <a href="#" class="nav-item block rounded transition-all">جرد المخازن</a>
+                    <a href="#" class="nav-item block rounded transition-all">أرصدة الأصناف</a>
                 </div>
             </div>
 
-            <!-- Treasury -->
+            <!-- Manufacturing -->
             <div class="mb-1">
-                <button class="accordion-btn flex items-center justify-between w-full px-4 py-2 rounded hover:bg-sidebarHover" onclick="toggleAccordion(this)">
-                    <span class="flex items-center gap-2"><svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 9V7a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-6a2 2 0 00-2-2H9a2 2 0 00-2 2v6a2 2 0 002 2zm7-5a2 2 0 11-4 0 2 2 0 014 0z"></path></svg> السندات</span>
-                    <svg class="accordion-arrow w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"></path></svg>
+                <button class="accordion-btn flex items-center justify-between w-full px-3 py-2.5 rounded text-sidebarText" onclick="toggleAccordion(this)">
+                    <span class="flex items-center gap-3"><svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 002-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg> التصنيع</span>
+                    <svg class="accordion-arrow w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
                 </button>
-                <div class="submenu pr-6 space-y-1 mt-1">
-                    <a href="{% url 'receipt_bonds' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">سندات القبض</a>
-                    <a href="{% url 'payment_bonds' %}" class="nav-item block px-3 py-1.5 rounded text-gray-300 hover:text-white">سندات الصرف</a>
+                <div class="submenu space-y-1">
+                    <a href="#" class="nav-item block rounded transition-all">إعدادات التصنيع</a>
+                    <a href="#" class="nav-item block rounded transition-all">خطوط الانتاج</a>
+                    <a href="#" class="nav-item block rounded transition-all">أوامر التشغيل</a>
+                    <a href="#" class="nav-item block rounded transition-all">صرف خامات لخط الانتاج</a>
+                    <a href="#" class="nav-item block rounded transition-all text-xs opacity-75">إدارة التصنيع المتقدمة</a>
                 </div>
             </div>
 
-            <!-- Logout -->
-            <div class="mt-4 border-t border-gray-600 pt-4">
-                <a href="{% url 'logout' %}" class="nav-item flex items-center gap-2 px-4 py-2 rounded text-red-400 hover:text-white hover:bg-red-600">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"></path></svg>
-                    تسجيل الخروج
-                </a>
+            <!-- Sales -->
+            <div class="mb-1">
+                <button class="accordion-btn flex items-center justify-between w-full px-3 py-2.5 rounded text-sidebarText" onclick="toggleAccordion(this)">
+                    <span class="flex items-center gap-3"><svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"></path></svg> المبيعات</span>
+                    <svg class="accordion-arrow w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+                <div class="submenu space-y-1">
+                    <a href="{% url 'sales_invoices' %}" class="nav-item block rounded transition-all">فواتير المبيعات</a>
+                    <a href="{% url 'sales_returns' %}" class="nav-item block rounded transition-all">مرتجع المبيعات العام</a>
+                    <a href="#" class="nav-item block rounded transition-all">مرتجع المبيعات بأصل الفاتورة</a>
+                    <a href="#" class="nav-item block rounded transition-all">الفواتير الالكترونية</a>
+                </div>
             </div>
+
+            <!-- Service Invoices -->
+            <div class="mb-1">
+                <button class="accordion-btn flex items-center justify-between w-full px-3 py-2.5 rounded text-sidebarText" onclick="toggleAccordion(this)">
+                    <span class="flex items-center gap-3"><svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg> فواتير خدمات</span>
+                    <svg class="accordion-arrow w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+                <div class="submenu space-y-1">
+                    <a href="#" class="nav-item block rounded transition-all">قائمة الخدمات</a>
+                    <a href="#" class="nav-item block rounded transition-all">فواتير مبيعات الخدمات</a>
+                </div>
+            </div>
+
+            <!-- Treasury Shift Movement -->
+            <div class="mb-1">
+                <button class="accordion-btn flex items-center justify-between w-full px-3 py-2.5 rounded text-sidebarText" onclick="toggleAccordion(this)">
+                    <span class="flex items-center gap-3"><svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 7h12m0 0l-4-4m4 4l-4 4m0 6H4m0 0l4 4m-4-4l4-4"></path></svg> حركة شفت الخزينة</span>
+                    <svg class="accordion-arrow w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+            </div>
+
+            <!-- POS -->
+            <div class="mb-1">
+                <button class="accordion-btn flex items-center justify-between w-full px-3 py-2.5 rounded text-sidebarText" onclick="toggleAccordion(this)">
+                    <span class="flex items-center gap-3"><svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z"></path></svg> نقاط البيع</span>
+                    <svg class="accordion-arrow w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+                <div class="submenu space-y-1">
+                    <a href="#" class="nav-item block rounded transition-all">شاشة البيع</a>
+                    <a href="#" class="nav-item block rounded transition-all">إدارة نقاط البيع</a>
+                    <a href="#" class="nav-item block rounded transition-all">التقارير</a>
+                    <a href="#" class="nav-item block rounded transition-all text-xs opacity-75">تقرير المبيعات</a>
+                    <a href="#" class="nav-item block rounded transition-all text-xs opacity-75">تقرير الورديات</a>
+                    <a href="#" class="nav-item block rounded transition-all text-xs opacity-75">تقرير الكاشير</a>
+                    <a href="#" class="nav-item block rounded transition-all text-xs opacity-75">الأصناف الأكثر مبيعاً</a>
+                </div>
+            </div>
+
+            <!-- Personnel Affairs -->
+            <div class="mb-1">
+                <button class="accordion-btn flex items-center justify-between w-full px-3 py-2.5 rounded text-sidebarText" onclick="toggleAccordion(this)">
+                    <span class="flex items-center gap-3"><svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20H7m10 0v-2c0-.656-.126-1.283-.356-1.857M7 20H2v-2a3 3 0 015.356-1.857M7 20v-2c0-.656.126-1.283.356-1.857m0 0a5.002 5.002 0 019.288 0M15 7a3 3 0 11-6 0 3 3 0 016 0zm6 3a2 2 0 11-4 0 2 2 0 014 0zM7 10a2 2 0 11-4 0 2 2 0 014 0z"></path></svg> شؤون الموظفين</span>
+                    <svg class="accordion-arrow w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+            </div>
+
+            <!-- Permissions -->
+            <div class="mb-1">
+                <button class="accordion-btn flex items-center justify-between w-full px-3 py-2.5 rounded text-sidebarText" onclick="toggleAccordion(this)">
+                    <span class="flex items-center gap-3"><svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg> الصلاحيات</span>
+                    <svg class="accordion-arrow w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+            </div>
+
+            <!-- Reports -->
+            <div class="mb-1">
+                <button class="accordion-btn flex items-center justify-between w-full px-3 py-2.5 rounded text-sidebarText" onclick="toggleAccordion(this)">
+                    <span class="flex items-center gap-3"><svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z"></path></svg> التقارير</span>
+                    <svg class="accordion-arrow w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+                <div class="submenu space-y-1">
+                    <a href="#" class="nav-item block rounded transition-all">ميزان المراجعة</a>
+                    <a href="#" class="nav-item block rounded transition-all">الأستاذ العام المساعد</a>
+                    <a href="#" class="nav-item block rounded transition-all">كشف حساب مورد</a>
+                </div>
+            </div>
+
+            <!-- Backup Management -->
+            <div class="mb-1">
+                <button class="accordion-btn flex items-center justify-between w-full px-3 py-2.5 rounded text-sidebarText" onclick="toggleAccordion(this)">
+                    <span class="flex items-center gap-3"><svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 7v10c0 2.21 3.582 4 8 4s8-1.79 8-4V7M4 7c0 2.21 3.582 4 8 4s8-1.79 8-4M4 7c0-2.21 3.582-4 8-4s8 1.79 8 4m0 5c0 2.21-3.582 4-8 4s-8-1.79-8-4"></path></svg> إدارة النسخ الإحتياطي</span>
+                    <svg class="accordion-arrow w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+            </div>
+
+            <!-- Monitoring and Support -->
+            <div class="mb-1">
+                <button class="accordion-btn flex items-center justify-between w-full px-3 py-2.5 rounded text-sidebarText" onclick="toggleAccordion(this)">
+                    <span class="flex items-center gap-3"><svg class="w-5 h-5 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M18.364 5.636l-3.536 3.536m0 5.656l3.536 3.536M9.172 9.172L5.636 5.636m3.536 9.192l-3.536 3.536M21 12a9 9 0 11-18 0 9 9 0 0118 0zm-5 0a4 4 0 11-8 0 4 4 0 018 0z"></path></svg> المراقبة والدعم الفني</span>
+                    <svg class="accordion-arrow w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 19l-7-7 7-7"></path></svg>
+                </button>
+            </div>
+
         </nav>
     </aside>
 
@@ -205,6 +344,10 @@
             if (el) el.textContent = new Date().toLocaleString('ar-SA', { year:'numeric', month:'2-digit', day:'2-digit', hour:'2-digit', minute:'2-digit' });
         }
         updateTime(); setInterval(updateTime, 30000);
+
+        function printPage() {
+            window.print();
+        }
     </script>
     {% block extra_js %}{% endblock %}
 </body>
